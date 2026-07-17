@@ -1,0 +1,8 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Yguazu Capital">
+  <rect width="120" height="120" rx="24" fill="#0B1220"/>
+  <rect x="0.5" y="0.5" width="119" height="119" rx="23.5" stroke="#2DD4BF" stroke-opacity="0.35"/>
+  <path d="M36 34 L60 66 L84 34" stroke="#2DD4BF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M60 66 L60 88" stroke="#2DD4BF" stroke-width="7" stroke-linecap="round"/>
+  <path d="M46 88 L74 88" stroke="#2DD4BF" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="60" cy="24" r="3.5" fill="#5EEAD4"/>
+</svg>
