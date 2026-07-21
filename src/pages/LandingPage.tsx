@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import { ShieldCheck, Scale, Landmark, ArrowRight, Play } from "lucide-react";
 import { useReveal } from "../hooks/useReveal";
+import { TradeFlowDemo } from "../components/TradeFlowDemo";
 import { useCountUp } from "../hooks/useCountUp";
 
 // ---------------------------------------------------------------------------
@@ -217,52 +218,7 @@ const LandingPage = () => {
       </section>
 
       {/* How a trade works */}
-      <section className="px-4 py-16 md:py-24 max-w-5xl mx-auto">
-        <h2 className="text-2xl md:text-3xl font-bold text-white text-center mb-4 reveal">
-          <span className="heading-accent-jing">How a trade works</span>
-        </h2>
-        <p className="text-white/50 text-center mb-10 max-w-2xl mx-auto reveal" data-delay="100">
-          Request-for-quote, priced against real CEX depth, settled on-chain.
-          Non-custodial start to finish: your funds sit in the RFQ contract
-          the whole time - never with the desk.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 reveal" data-delay="150">
-          {[
-            {
-              step: "1",
-              title: "Escrow",
-              body: "Open an RFQ: your sBTC moves into the RFQ contract, not to the desk. Reclaimable by you if the trade never completes.",
-            },
-            {
-              step: "2",
-              title: "Quote",
-              body: "The desk returns a firm quote benchmarked to CEX order-book depth for your exact size - premium and fees shown up front.",
-            },
-            {
-              step: "3",
-              title: "Sign",
-              body: "You sign the exact amount you accept (SIP-018). The desk locks it on-chain in a single transaction - and hedges on CEX the same instant, so your price is firm from the moment you sign.",
-            },
-            {
-              step: "4",
-              title: "Settle",
-              body: "The exact amount you signed lands in your wallet within minutes. And if the desk ever fails to deliver, reclaim your sBTC after 1 hour - permissionless, always open.",
-            },
-          ].map((s) => (
-            <div
-              key={s.step}
-              className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5"
-            >
-              <div className="w-8 h-8 rounded-full bg-jing-500/15 border border-jing-500/40 text-jing-300 text-sm font-bold flex items-center justify-center mb-3">
-                {s.step}
-              </div>
-              <h3 className="text-white font-semibold mb-1.5">{s.title}</h3>
-              <p className="text-white/55 text-sm leading-relaxed">{s.body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <TradeFlowDemo />
 
       {/* Why an RFQ desk */}
       <section className="px-4 py-16 md:py-24 max-w-5xl mx-auto">
