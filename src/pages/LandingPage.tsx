@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { ShieldCheck, Scale, Landmark, ArrowRight, Play } from "lucide-react";
+import { ShieldCheck, Scale, Landmark, ArrowRight, Play, Clock, Zap } from "lucide-react";
 import { useReveal } from "../hooks/useReveal";
 import { TradeFlowDemo } from "../components/TradeFlowDemo";
 import { useCountUp } from "../hooks/useCountUp";
@@ -259,6 +259,53 @@ const LandingPage = () => {
               .
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* Stacking pools - manual path vs the desk */}
+      <section id="pools" className="px-4 py-16 md:py-24 max-w-5xl mx-auto scroll-mt-20">
+        <h2 className="text-2xl md:text-3xl font-bold text-white text-center mb-4 reveal">
+          <span className="heading-accent-jing">Built for stacking pools</span>
+        </h2>
+        <p className="text-white/50 text-center mb-10 max-w-2xl mx-auto reveal" data-delay="80">
+          Pools earn sBTC and owe STX. Doing that swap by hand is the slow part.
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 reveal" data-delay="120">
+          <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6">
+            <Clock className="text-white/40 mb-3" size={22} />
+            <h3 className="text-white font-semibold mb-2">The manual path</h3>
+            <p className="text-white/55 text-sm leading-relaxed">
+              Withdraw through the sBTC bridge, then deposit to a CEX. That is
+              several Bitcoin transactions, each one waiting on confirmations,
+              before you have even placed an order. The price moves the whole
+              time you are in transit.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-jing-500/30 bg-jing-500/[0.04] p-6">
+            <Zap className="text-jing-400 mb-3" size={22} />
+            <h3 className="text-white font-semibold mb-2">The desk</h3>
+            <p className="text-white/55 text-sm leading-relaxed">
+              One signed quote, $20k clips at a time. You sign a SIP-018
+              message, we fix the price, source the STX on Kraken, and settle
+              atomically against your escrowed sBTC. No bridge round trip, no
+              exchange deposit, no waiting on Bitcoin confirmations.
+            </p>
+          </div>
+        </div>
+
+        <div
+          className="mt-4 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 reveal"
+          data-delay="160"
+        >
+          <p className="text-white/55 text-sm leading-relaxed">
+            The fix carries at most{" "}
+            <span className="text-white font-medium">20 bps of drift</span> from
+            the quote you signed, enforced on-chain by the market contract - in
+            practice it has been none. The first POC market maker is live,
+            hedging on Kraken the moment the quote fixes.
+          </p>
         </div>
       </section>
 
